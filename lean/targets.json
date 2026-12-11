@@ -24,6 +24,30 @@
           "value": "OEIS 序列 A120069 列出了缩放卡特兰数部分和的既约分母。该命题说明:加上所有前面的各项不会改变最后一项的既约分母。\n\n文章利用卡特兰递推(下标加二与下一个卡特兰数之积,等于下标二倍加一的二倍与当前卡特兰数之积),通过归纳证明 Mostert 闭式:部分和等于四减去下标二倍加一与最后一个缩放卡特兰数之积。最后一个缩放卡特兰数的分母是二的幂,且与下标二倍加一互素。因此从整数四中减去该乘积不改变最后一个缩放卡特兰数的分母。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=0$ excluded (the source states $n\\ge1$). At $n=1$, $S_1=q_1=1$ and both denominators are $1$.",
+        "correspondence": {
+          "conclusion": "$\\den(S_n)=\\den(q_n)$, i.e. $a_n=\\den(C_n/4^{n-1})$.",
+          "correspondence": "The source defines C_n = binom(2n,n)/(n+1), q_n = C_n/4^{n-1}, S_n = sum_{k=1}^n q_k, a_n = den(S_n) for n>=1, and Theorem 1 states a_n = den(q_n) for every n>=1. The Lean `grouxQ n = (centralBinom n / (n+1)) / 4^((n:ℤ)-1)` uses an integer zpow exponent (no truncated subtraction), `grouxS n` sums over `Finset.Icc 1 n` (inclusive 1..n), and `Rat.den` is the positive reduced denominator with den 0 = 1, exactly the source convention; the proposition `∀ n, 1 ≤ n → (grouxS n).den = (grouxQ n).den` is precisely the theorem with the same hypothesis. Spot checks (n=1: 1 and 1; n=2: S_2=3/2, q_2=1/2) confirm the encoding is non-trivial and correct.",
+          "definitions": "$C_n=\\binom{2n}{n}/(n+1)$ (Catalan number, as a rational); $q_n=C_n/4^{n-1}$; $S_n=\\sum_{k=1}^n q_k$; $a_n=\\den(S_n)$ where $\\den$ is the positive denominator in lowest terms with $\\den(0)=1$ (Mathlib's `Rat.den`).",
+          "hypotheses": "$n\\ge1$ only.",
+          "reviewer": "site-review-WMgIDg4aemTji-RYoo1_H5cqJ_AWtZ3IHbD2Ip2CsM4",
+          "scope": "Original curated target direct-ccd85e1c1caaf6849bf7cea8 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $C_n=\\binom{2n}{n}/(n+1)$ be the Catalan number, $q_n=C_n/4^{n-1}$, $S_n=\\sum_{k=1}^n q_k$ (rationals), and $\\operatorname{den}$ the positive denominator in lowest terms. For every integer $n\\ge1$, $\\operatorname{den}(S_n)=\\operatorname{den}(q_n)$, i.e. $a_n=\\operatorname{den}(C_n/4^{n-1})$ where $a_n=\\operatorname{den}(S_n)$."
+        },
+        "dependencies": "Catalan recurrence $(n+2)C_{n+1}=2(2n+1)C_n$; Mostert's identity $S_n=4-(2n+1)q_n=4-\\binom{2n+2}{n+1}/2^{2n-1}$ (proved by induction in the note); the denominator of $q_n$ is a power of two coprime to $2n+1$.",
+        "domains": "$n$ ranges over natural numbers with $n\\ge1$; $q_n,S_n\\in\\mathbb{Q}$; denominators are positive naturals.",
+        "evidence": {
+          "audit_sha256": "c665a36d972fdea606e5967f2ce097a4af9275134779c97c628414f46c59182a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b960676453627a180ff10e0818ffe08ae91bf0073af295b457e81df0c617ed7f"
+        },
+        "nonvacuity": "Hypothesis $n\\ge1$ is satisfiable; e.g. $n=2$: $q_2=2/4=1/2$, $S_2=3/2$, both denominators $2$.",
+        "preparer": "site-publication-8b6ae75343735cf835b71c0709300f98ea04d5c6",
+        "reviewer": "site-review-WMgIDg4aemTji-RYoo1_H5cqJ_AWtZ3IHbD2Ip2CsM4",
+        "source_sha256": "2cd99dc8dc3cb767f6d459c99d3f3adc3e2a59fe1493761f241e5bd999c55a76",
+        "target_digest": "03d1ef73c7519fabc0c388a8a8dc6e9d6976bd2021415d7a279837d9c2fb4aef"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "8b6ae75343735cf835b71c0709300f98ea04d5c6",
         "sha256": "2cd99dc8dc3cb767f6d459c99d3f3adc3e2a59fe1493761f241e5bd999c55a76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03d1ef73c7519fabc0c388a8a8dc6e9d6976bd2021415d7a279837d9c2fb4aef"
     }
   }

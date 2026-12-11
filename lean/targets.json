@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-075941-C836-GrouxSConjectureTheDenominatorOfTheCatalanPartialSumEqualsThatO",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $C_n=\\binom{2n}{n}/(n+1)$ be the Catalan number, $q_n=C_n/4^{n-1}$, $S_n=\\sum_{k=1}^n q_k$ (rationals), and $\\operatorname{den}$ the positive denominator in lowest terms. For every integer $n\\ge1$, $\\operatorname{den}(S_n)=\\operatorname{den}(q_n)$, i.e. $a_n=\\operatorname{den}(C_n/4^{n-1})$ where $a_n=\\operatorname{den}(S_n)$.",
+          "title": "Groux's conjecture: the denominator of the Catalan partial sum equals that of its last term",
+          "value": "Sequence A120069 in the OEIS lists the reduced denominators of the partial sums of scaled Catalan numbers. The statement says that adding all earlier summands does not change the reduced denominator of the last one.\n\nThe note proves by induction Mostert's closed form, which states that the partial sum equals four minus the product of one more than twice the index and the last scaled Catalan number, using the Catalan recurrence in which the product of two more than the index and the next Catalan number equals twice the product of one more than twice the index and the current Catalan number. The denominator of the last scaled Catalan number is a power of two and coprime to one more than twice the index. Hence subtracting that multiple of the last scaled Catalan number from the integer four leaves the denominator of the last scaled Catalan number unchanged."
+        },
+        "zh": {
+          "statement": "设 $C_n=\\binom{2n}{n}/(n+1)$ 为卡特兰数,$q_n=C_n/4^{n-1}$,$S_n=\\sum_{k=1}^n q_k$(有理数),$\\operatorname{den}$ 表示既约分数的正分母。对每个整数 $n\\ge1$,$\\operatorname{den}(S_n)=\\operatorname{den}(q_n)$,即 $a_n=\\operatorname{den}(C_n/4^{n-1})$,其中 $a_n=\\operatorname{den}(S_n)$。",
+          "title": "Groux 猜想:卡特兰部分和的分母等于其最后一项的分母",
+          "value": "OEIS 序列 A120069 列出了缩放卡特兰数部分和的既约分母。该命题说明:加上所有前面的各项不会改变最后一项的既约分母。\n\n文章利用卡特兰递推(下标加二与下一个卡特兰数之积,等于下标二倍加一的二倍与当前卡特兰数之积),通过归纳证明 Mostert 闭式:部分和等于四减去下标二倍加一与最后一个缩放卡特兰数之积。最后一个缩放卡特兰数的分母是二的幂,且与下标二倍加一互素。因此从整数四中减去该乘积不改变最后一个缩放卡特兰数的分母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 43, 33–34",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. It was conjectured by Groux Roland (OEIS A120069, 2010). The proof uses Pieter Mostert's finite-sum identity (OEIS A119951, 2012), which the note reproves.",
+        "revision": "8b6ae75343735cf835b71c0709300f98ea04d5c6",
+        "sha256": "2cd99dc8dc3cb767f6d459c99d3f3adc3e2a59fe1493761f241e5bd999c55a76"
+      },
+      "state": "preparing",
+      "target_digest": "03d1ef73c7519fabc0c388a8a8dc6e9d6976bd2021415d7a279837d9c2fb4aef"
+    }
+  }
 }
